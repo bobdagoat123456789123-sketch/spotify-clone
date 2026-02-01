@@ -1,34 +1,209 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Main App Styles */
+.App {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, rgba(75, 225, 255, 0.05) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom, rgba(167, 139, 250, 0.05) 0%, transparent 50%),
+              #0a0b0f;
+  position: relative;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Animated background grid */
+.cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(75, 225, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 225, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Floating particles */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(-10px) translateX(-10px); }
 }
 
-.App-link {
-    color: #61dafb;
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(75, 225, 255, 0.6);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(75, 225, 255, 0.8);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Button styles */
+.btn-medical {
+  background: linear-gradient(135deg, hsl(var(--medical-cyan)), hsl(var(--neural-blue)));
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-medical:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(75, 225, 255, 0.4);
+}
+
+.btn-medical::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-medical:hover::before {
+  left: 100%;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed rgba(75, 225, 255, 0.3);
+  border-radius: 1rem;
+  background: rgba(15, 18, 30, 0.4);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dropzone:hover,
+.dropzone.active {
+  border-color: rgba(75, 225, 255, 0.8);
+  background: rgba(15, 18, 30, 0.6);
+  box-shadow: 0 0 30px rgba(75, 225, 255, 0.2);
+}
+
+/* Chat bubbles */
+.chat-bubble {
+  max-width: 70%;
+  padding: 1rem 1.5rem;
+  border-radius: 1.25rem;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+.chat-bubble.user {
+  background: linear-gradient(135deg, 
+    rgba(75, 225, 255, 0.15), 
+    rgba(75, 225, 255, 0.05));
+  border: 1px solid rgba(75, 225, 255, 0.2);
+  margin-left: auto;
+}
+
+.chat-bubble.assistant {
+  background: linear-gradient(135deg, 
+    rgba(167, 139, 250, 0.15), 
+    rgba(167, 139, 250, 0.05));
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tool execution timeline */
+.tool-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.tool-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, 
+    rgba(75, 225, 255, 0.6), 
+    rgba(167, 139, 250, 0.6));
+}
+
+.tool-step {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.tool-step::before {
+  content: '';
+  position: absolute;
+  left: -1.625rem;
+  top: 0.5rem;
+  width: 12px;
+  height: 12px;
+  background: hsl(var(--medical-cyan));
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(75, 225, 255, 0.8);
+}
+
+/* Image viewer */
+.xray-viewer {
+  position: relative;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(75, 225, 255, 0.2);
+}
+
+.xray-viewer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(1.1) contrast(1.2);
+}
+
+/* Loading spinner */
+.medical-loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(75, 225, 255, 0.2);
+  border-top: 3px solid hsl(var(--medical-cyan));
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Confidence meter */
+.confidence-bar {
+  height: 8px;
+  background: rgba(75, 225, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    hsl(var(--medical-cyan)), 
+    hsl(var(--neural-blue)));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(75, 225, 255, 0.5);
 }
